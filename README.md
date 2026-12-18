@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-one.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-one.svg">
     <img src="assets/logo-one.svg" width="300" alt="The Fake Data Museum logo">
   </picture>
 </p>
