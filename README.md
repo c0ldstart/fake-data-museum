@@ -5,8 +5,7 @@
   </picture>
 </p>
 
-
-# The Fake Data Museum
+## 
  
 A museum of invented everyday paper. The tool generates realistic but fictional records (grocery receipts, library membership cards and train tickets), catalogues each one with an accession number, and displays them in a vintage-style museum. Every name, number, store, library, station and train is made up, so nothing here belongs to a real person.
  
