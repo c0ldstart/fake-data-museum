@@ -1,11 +1,5 @@
-"""Generates fictional grocery receipts from a seeded random generator.
+"""Fictional grocery receipts."""
 
-All money is stored as integer paise (1 rupee = 100 paise) to avoid
-floating point rounding errors.
-"""
-
-import random
-from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 STORES = [
@@ -34,91 +28,51 @@ ITEMS = [
 
 TAX_RATE_PERCENT = 5
 BASE_TIME = datetime(2026, 1, 1, 8, 0)
+DATE_FMT = "%Y-%m-%d %H:%M"
 
 
-@dataclass
-class LineItem:
-    name: str
-    quantity: int
-    unit_price_paise: int
-
-    @property
-    def total_paise(self) -> int:
-        return self.quantity * self.unit_price_paise
-
-
-@dataclass
-class Receipt:
-    receipt_number: str
-    store: str
-    issued_at: str
-    items: list = field(default_factory=list)
-    subtotal_paise: int = 0
-    tax_paise: int = 0
-    total_paise: int = 0
-
-    def to_dict(self) -> dict:
-        return {
-            "receipt_number": self.receipt_number,
-            "store": self.store,
-            "issued_at": self.issued_at,
-            "items": [
-                {
-                    "name": i.name,
-                    "quantity": i.quantity,
-                    "unit_price_paise": i.unit_price_paise,
-                    "total_paise": i.total_paise,
-                }
-                for i in self.items
-            ],
-            "subtotal_paise": self.subtotal_paise,
-            "tax_paise": self.tax_paise,
-            "total_paise": self.total_paise,
-        }
-
-
-def format_money(paise: int) -> str:
-    """Formats integer paise as a rupee string, for example 1234 -> '12.34'."""
-    return f"{paise // 100}.{paise % 100:02d}"
-
-
-def generate_receipt(rng: random.Random) -> Receipt:
-    """Builds one receipt. The same rng state always gives the same receipt."""
+def generate(rng) -> dict:
     store = rng.choice(STORES)
     issued = BASE_TIME + timedelta(minutes=rng.randint(0, 60 * 24 * 300))
-    number = f"{rng.randint(10_000_000, 99_999_999)}"
+    number = str(rng.randint(10_000_000, 99_999_999))
 
     chosen = rng.sample(ITEMS, k=rng.randint(1, 6))
-    items = [
-        LineItem(name=name, quantity=rng.randint(1, 3), unit_price_paise=price)
-        for name, price in chosen
-    ]
+    items = []
+    for name, price in chosen:
+        quantity = rng.randint(1, 3)
+        items.append({
+            "name": name,
+            "quantity": quantity,
+            "unit_price_paise": price,
+            "total_paise": quantity * price,
+        })
 
-    subtotal = sum(i.total_paise for i in items)
+    subtotal = sum(i["total_paise"] for i in items)
     tax = subtotal * TAX_RATE_PERCENT // 100
-    total = subtotal + tax
-
-    return Receipt(
-        receipt_number=number,
-        store=store,
-        issued_at=issued.strftime("%Y-%m-%d %H:%M"),
-        items=items,
-        subtotal_paise=subtotal,
-        tax_paise=tax,
-        total_paise=total,
-    )
+    return {
+        "receipt_number": number,
+        "store": store,
+        "issued_at": issued.strftime(DATE_FMT),
+        "items": items,
+        "subtotal_paise": subtotal,
+        "tax_paise": tax,
+        "total_paise": subtotal + tax,
+    }
 
 
-def check_consistency(receipt: Receipt) -> list:
+def check(record: dict) -> list:
     """Returns a list of problems. An empty list means the receipt is consistent."""
     problems = []
-    if not receipt.items:
+    items = record["items"]
+    if not items:
         problems.append("receipt has no items")
-    subtotal = sum(i.total_paise for i in receipt.items)
-    if subtotal != receipt.subtotal_paise:
-        problems.append(f"subtotal {receipt.subtotal_paise} != items sum {subtotal}")
-    if receipt.tax_paise != receipt.subtotal_paise * TAX_RATE_PERCENT // 100:
+    for item in items:
+        if item["quantity"] * item["unit_price_paise"] != item["total_paise"]:
+            problems.append(f"line total wrong for {item['name']}")
+    if sum(i["total_paise"] for i in items) != record["subtotal_paise"]:
+        problems.append("subtotal does not match items")
+    if record["tax_paise"] != record["subtotal_paise"] * TAX_RATE_PERCENT // 100:
         problems.append("tax does not match the tax rate")
-    if receipt.total_paise != receipt.subtotal_paise + receipt.tax_paise:
+    if record["total_paise"] != record["subtotal_paise"] + record["tax_paise"]:
         problems.append("total != subtotal + tax")
     return problems
