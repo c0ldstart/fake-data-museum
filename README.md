@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img src="assets/logo-dark.png" width="300" alt="The Fake Data Museum logo">
+    <img src="assets/logo-dark.png" width="200" alt="The Fake Data Museum logo">
   </picture>
 </p>
 
