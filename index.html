@@ -1,0 +1,163 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Nunito:wght@400;600;800&display=swap'><title>The Fake Data Museum</title><style>
+
+:root {
+  --ink: #f6eedc;
+  --muted: #cdbf9c;
+  --gold: #e2c27a;
+  --panel: #2c2620;
+  --paper: #fbf6ea;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #4a3f2f 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, #2a2118 0%, #161310 70%);
+}
+
+.masthead {
+  text-align: center; padding: 56px 20px 22px; margin: 0 auto; max-width: 880px;
+  border-bottom: 1px solid rgba(226, 194, 122, 0.35);
+}
+.masthead .eyebrow {
+  font-size: 12px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
+}
+.masthead h1 {
+  font-family: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif; font-weight: 500;
+  font-size: clamp(30px, 6vw, 46px); margin: 12px 0 8px; letter-spacing: 0.14em; color: #fff3d2;
+  text-shadow: 0 2px 18px rgba(255, 220, 150, 0.25);
+}
+.masthead p {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 19px;
+  color: var(--muted); margin: 0;
+}
+
+.rooms {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+  margin: 26px 16px 40px;
+}
+.rooms button {
+  font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+  color: var(--ink); background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(226, 194, 122, 0.4); border-radius: 999px; padding: 9px 16px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.rooms button:hover { border-color: var(--gold); transform: translateY(-1px); }
+.rooms button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.rooms button.on { background: var(--gold); color: #1d1812; border-color: var(--gold); font-weight: 800; }
+
+.hall {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 56px 36px; padding: 8px 32px 56px; max-width: 1240px; margin: 0 auto;
+}
+.exhibit {
+  display: flex; flex-direction: column; align-items: center;
+  animation: rise 0.6s ease both;
+  transition: transform 0.25s ease;
+}
+.exhibit:hover { transform: translateY(-4px); }
+.exhibit:nth-child(2) { animation-delay: 0.05s; }
+.exhibit:nth-child(3) { animation-delay: 0.1s; }
+.exhibit:nth-child(4) { animation-delay: 0.15s; }
+.exhibit:nth-child(n+5) { animation-delay: 0.2s; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.spot {
+  width: 100%; padding: 26px 12px 0; display: flex; justify-content: center;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 236, 190, 0.22), transparent 70%);
+}
+
+.card {
+  background: var(--paper); color: #2b2620; width: 260px; max-width: 100%; padding: 18px;
+  font-size: 13px; border-radius: 6px;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45), 0 2px 0 #e9dfc6; transform: rotate(-0.4deg);
+}
+.card.receipt { font-family: 'Courier New', monospace; }
+.card.library_card { font-family: Georgia, serif; border: 3px double #2f5a46; }
+.card.train_ticket { font-family: Arial, sans-serif; border-left: 8px solid #2d4f8a; }
+.card .head { text-align: center; font-weight: bold; font-size: 15px; }
+.card .sub { text-align: center; color: #6b6255; margin: 4px 0 10px; }
+.card .route { text-align: center; font-size: 15px; margin: 6px 0 10px; }
+.card table { width: 100%; border-collapse: collapse; }
+.card td { padding: 2px 0; vertical-align: top; }
+.card td.num { text-align: right; }
+.card .rule { border-top: 1px dashed #9c9182; margin: 8px 0; }
+.card .total td { font-weight: bold; }
+
+.placard {
+  margin-top: 20px; width: 260px; max-width: 100%; padding: 14px 16px;
+  background: var(--panel); border: 1px solid rgba(226, 194, 122, 0.35); border-radius: 10px;
+}
+.placard .dept { font-size: 10px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.placard .title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-weight: 600; margin: 4px 0 6px; }
+.placard .wall { font-size: 13px; line-height: 1.55; color: var(--muted); }
+.placard .acc { font-size: 11px; color: #9c8f70; margin-top: 10px; letter-spacing: 0.04em; word-break: break-all; }
+
+.back { display: inline-block; margin: 18px 40px 0; color: var(--gold); font-size: 14px;
+        text-decoration: none; letter-spacing: 0.04em; }
+.back:hover { text-decoration: underline; }
+
+.wall-note {
+  text-align: center; color: var(--muted); font-size: 13px; padding: 26px 20px 34px;
+  margin: 0 auto; max-width: 880px; border-top: 1px solid rgba(226, 194, 122, 0.25);
+}
+
+@media (max-width: 560px) {
+  .hall { padding: 8px 16px 40px; gap: 44px; }
+  .masthead { padding-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exhibit, .rooms button { animation: none; transition: none; }
+}
+
+body {
+  color: #3b2c1a; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px;
+  background: radial-gradient(ellipse at 50% 0%, #fbf3dc 0%, #efe2bf 60%, #e3d0a4 100%);
+  background-attachment: fixed;
+}
+.lp-hero {
+  text-align: center; padding: 72px 28px 56px; max-width: 900px; margin: 28px auto 0;
+  border: 3px double #7a5a2c; background: rgba(255, 250, 235, 0.55);
+}
+.lp-est { font-family: 'Cinzel', 'Times New Roman', serif; font-size: 12px; letter-spacing: 0.3em;
+          text-transform: uppercase; color: #7a5a2c; }
+.lp-hero h1 { font-family: 'Cinzel', 'Times New Roman', serif; font-weight: 500; color: #2b1f10;
+              font-size: clamp(34px, 7vw, 64px); letter-spacing: 0.08em; margin: 14px 0 6px; }
+.lp-orn { font-size: 26px; color: #7a5a2c; margin: 8px 0 16px; }
+.lp-lede { font-style: italic; font-size: 23px; line-height: 1.5; max-width: 620px; margin: 0 auto 34px; }
+.lp-cta {
+  display: inline-block; font-family: 'Cinzel', 'Times New Roman', serif; letter-spacing: 0.14em;
+  text-decoration: none; color: #fff8e6; background: #5b3f1c; padding: 14px 30px;
+  border: 1px solid #3b2810; border-radius: 2px; box-shadow: 0 4px 0 #3b2810, 0 10px 20px rgba(60, 40, 10, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.lp-cta:hover { transform: translateY(2px); box-shadow: 0 2px 0 #3b2810, 0 6px 14px rgba(60, 40, 10, 0.3); }
+.lp-cta:focus-visible { outline: 3px solid #b08d4c; outline-offset: 4px; }
+
+.lp-section { max-width: 1000px; margin: 0 auto; padding: 56px 28px 0; }
+.lp-section h2 { font-family: 'Cinzel', 'Times New Roman', serif; font-weight: 500; text-align: center;
+                 letter-spacing: 0.14em; font-size: 30px; color: #2b1f10; margin: 0 0 6px; }
+.lp-section .lp-sub { text-align: center; font-style: italic; color: #7a5a2c; margin: 0 0 30px; }
+.lp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.lp-room { background: #fbf4df; border: 1px solid #b8985c; padding: 26px 22px; text-align: center; }
+.lp-room .num { font-family: 'Cinzel', serif; color: #7a5a2c; letter-spacing: 0.2em; font-size: 13px; }
+.lp-room h3 { font-family: 'Cinzel', serif; font-weight: 500; font-size: 20px; margin: 8px 0 10px; color: #2b1f10; }
+.lp-room p { font-size: 18px; line-height: 1.45; margin: 0 0 14px; }
+.lp-room .count { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a5a2c; }
+
+.lp-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
+.lp-card { border-top: 3px double #7a5a2c; padding: 16px 8px; text-align: center; }
+.lp-card h3 { font-family: 'Cinzel', serif; font-weight: 500; font-size: 18px; margin: 0 0 8px; color: #2b1f10; }
+.lp-card p { margin: 0; font-size: 18px; line-height: 1.45; }
+.lp-card code { font-family: 'Courier New', monospace; font-size: 15px; }
+
+.lp-foot {
+  text-align: center; font-style: italic; color: #7a5a2c; padding: 34px 24px 44px;
+  max-width: 900px; margin: 56px auto 0; border-top: 1px solid #b8985c;
+}
+@media (max-width: 560px) { .lp-hero { padding: 48px 18px 40px; } }
+</style></head><body><header class='lp-hero'><div class='lp-est'>Est. MMXXVI &middot; Open to every imagination</div><h1>The Fake Data Museum</h1><div class='lp-orn'>&#10087;</div><p class='lp-lede'>A cabinet of ordinary paper, invented in full: receipts, library cards and train tickets that never belonged to anyone.</p><a class='lp-cta' href='gallery.html'>Enter the Galleries</a></header><section class='lp-section'><h2>The Galleries</h2><p class='lp-sub'>Three rooms, each holding a different kind of record.</p><div class='lp-grid'><article class='lp-room'><div class='num'>GALLERY I</div><h3>Everyday Paper</h3><p>Everyday paper from invented shops, with every total checked to the last paisa.</p><div class='count'>4 objects on display</div></article><article class='lp-room'><div class='num'>GALLERY II</div><h3>Membership</h3><p>Membership cards from imaginary libraries, with issue and expiry dates that make sense.</p><div class='count'>4 objects on display</div></article><article class='lp-room'><div class='num'>GALLERY III</div><h3>Transit</h3><p>Tickets for trains between towns that exist nowhere but here.</p><div class='count'>4 objects on display</div></article></div></section><section class='lp-section'><h2>Visitor Information</h2><p class='lp-sub'>Everything you need before you step inside.</p><div class='lp-info'><div class='lp-card'><h3>Hours</h3><p>Open whenever you like, every day of the year.</p></div><div class='lp-card'><h3>Admission</h3><p>Free. No record here was taken from a real person.</p></div><div class='lp-card'><h3>Accession Numbers</h3><p>Every object carries one, such as <code>receipt-42-3</code>, which rebuilds it exactly with <code>museum show</code>.</p></div></div></section><footer class='lp-foot'>Every object here is invented. Nothing on display belongs to a real person.</footer></body></html>
